@@ -1,0 +1,153 @@
+{
+  "dataset_name": "sqli_dataset.csv",
+  "dataset_rows_after_cleaning": 51489,
+  "class_counts": {
+    "0": 25060,
+    "1": 26429
+  },
+  "train_rows": 41191,
+  "test_rows": 10298,
+  "test_size": 0.2,
+  "random_state": 42,
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.9965041755680715,
+      "precision": 0.9975360121304018,
+      "recall": 0.9956488838441165,
+      "f1": 0.996591554629805,
+      "roc_auc": 0.9995989194604912,
+      "confusion_matrix": [
+        [
+          4999,
+          13
+        ],
+        [
+          23,
+          5263
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.9954201513341299,
+          "recall": 0.9974062250598563,
+          "f1-score": 0.996412198525015,
+          "support": 5012.0
+        },
+        "1": {
+          "precision": 0.9975360121304018,
+          "recall": 0.9956488838441165,
+          "f1-score": 0.996591554629805,
+          "support": 5286.0
+        },
+        "accuracy": 0.9965041755680715,
+        "macro avg": {
+          "precision": 0.9964780817322658,
+          "recall": 0.9965275544519865,
+          "f1-score": 0.99650187657741,
+          "support": 10298.0
+        },
+        "weighted avg": {
+          "precision": 0.9965062302008122,
+          "recall": 0.9965041755680715,
+          "f1-score": 0.996504262651051,
+          "support": 10298.0
+        }
+      },
+      "training_seconds": 9.61
+    },
+    "Linear SVM": {
+      "accuracy": 0.9977665566129346,
+      "precision": 0.9981071360969146,
+      "recall": 0.9975406734771094,
+      "f1": 0.99782382439209,
+      "roc_auc": 0.9996032224137665,
+      "confusion_matrix": [
+        [
+          5002,
+          10
+        ],
+        [
+          13,
+          5273
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.99740777666999,
+          "recall": 0.9980047885075818,
+          "f1-score": 0.997706193278149,
+          "support": 5012.0
+        },
+        "1": {
+          "precision": 0.9981071360969146,
+          "recall": 0.9975406734771094,
+          "f1-score": 0.99782382439209,
+          "support": 5286.0
+        },
+        "accuracy": 0.9977665566129346,
+        "macro avg": {
+          "precision": 0.9977574563834524,
+          "recall": 0.9977727309923456,
+          "f1-score": 0.9977650088351195,
+          "support": 10298.0
+        },
+        "weighted avg": {
+          "precision": 0.9977667603494154,
+          "recall": 0.9977665566129346,
+          "f1-score": 0.9977665737470063,
+          "support": 10298.0
+        }
+      },
+      "training_seconds": 7.81
+    },
+    "Random Forest": {
+      "accuracy": 0.9298892988929889,
+      "precision": 0.998035792230467,
+      "recall": 0.8651153991676126,
+      "f1": 0.9268342115930279,
+      "roc_auc": 0.9970977901239825,
+      "confusion_matrix": [
+        [
+          5003,
+          9
+        ],
+        [
+          713,
+          4573
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8752624212736179,
+          "recall": 0.9982043096568236,
+          "f1-score": 0.9326994780014914,
+          "support": 5012.0
+        },
+        "1": {
+          "precision": 0.998035792230467,
+          "recall": 0.8651153991676126,
+          "f1-score": 0.9268342115930279,
+          "support": 5286.0
+        },
+        "accuracy": 0.9298892988929889,
+        "macro avg": {
+          "precision": 0.9366491067520424,
+          "recall": 0.9316598544122181,
+          "f1-score": 0.9297668447972597,
+          "support": 10298.0
+        },
+        "weighted avg": {
+          "precision": 0.9382824289331543,
+          "recall": 0.9298892988929889,
+          "f1-score": 0.9296888159083532,
+          "support": 10298.0
+        }
+      },
+      "training_seconds": 0.98
+    }
+  },
+  "best_model": "Linear SVM",
+  "feature_method": "Logistic Regression / Linear SVM: Word TF-IDF + hashed Character n-grams; Random Forest: compact Word TF-IDF",
+  "training_seconds_total": 30.59,
+  "notes": "Stratified holdout (80/20). Duplicate rows and contradictory normalized query labels were removed before splitting. Character n-grams use a fixed hashing space for efficient feature extraction; Random Forest uses a compact word-only feature space for computational efficiency."
+}
